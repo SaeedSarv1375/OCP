@@ -56,7 +56,7 @@ chmod +x ~/Downloads/oc-mirror
 sudo mv ~/Downloads/oc-mirror /usr/local/bin/
 
 # Verify
-oc-mirror version
+oc mirror version
 ```
 
 Note: Share the downloaded .tar.gz file (oc-mirror.rhel9.tar.gz) with your team if needed.
@@ -122,10 +122,10 @@ mirror:
 
 ---
 
-5. Run oc-mirror
+5. Run oc mirror
 
 ```bash
-oc-mirror --config=./imageset-config.yaml file://ocp-4-18-41 --v2
+oc mirror --config=./imageset-config.yaml file://ocp-4-18-41 --v2
 ```
 
 This will start downloading all required images.
@@ -182,7 +182,7 @@ wget $OC_MIRROR_URL -P $DOWNLOAD_DIR
 tar -zxvf $DOWNLOAD_DIR/oc-mirror.rhel9.tar.gz -C $DOWNLOAD_DIR
 chmod +x $DOWNLOAD_DIR/oc-mirror
 sudo mv $DOWNLOAD_DIR/oc-mirror /usr/local/bin/
-oc-mirror version
+oc mirror version
 
 # Step 3: Configure pull secret
 echo "Configuring pull secret..."
@@ -226,9 +226,9 @@ mirror:
   helm: {}
 EOF
 
-# Step 5: Run oc-mirror
+# Step 5: Run oc mirror
 echo "Starting oc-mirror. This will take a while..."
-oc-mirror --config=./imageset-config.yaml file://ocp-4-18-41 --v2
+oc mirror --config=./imageset-config.yaml file://ocp-4-18-41 --v2
 
 # Step 6: Package working directory
 echo "Packaging working directory..."
